@@ -30,7 +30,7 @@ function AboutSection() {
                     <div className="info">
                         <h2 className="title">{t("Front-end Developer")}</h2>
                         <p className="about-me">
-                            {isMobile ? t('With 1 year of experience in the market, I continue to explore new ways to create impactful digital experiences.') : t('Focused on web development, with 1 year of experience in the market, I continue to explore new ways to create impactful digital experiences.')}
+                            {isMobile ? t('With 4 years of experience in the market, I continue to explore new ways to create impactful digital experiences.') : t('Focused on web development, with 4 years of experience in the market, I continue to explore new ways to create impactful digital experiences.')}
                         </p>
                     </div>   
                     <div className="tech">
