@@ -1,4 +1,4 @@
-@import './base/variables';
+@use './base/variables' as *;
 
 @mixin mobile {
   @media (max-width: $bp-mobile) { @content; }
