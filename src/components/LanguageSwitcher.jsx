@@ -1,21 +1,29 @@
-import React from 'react';
 import { useTranslation } from 'react-i18next';
-import usaFlag from '../assets/images/usa.png';
-import brazilFlag from '../assets/images/brazil.png';
+
+const LANGUAGES = [
+  { code: 'en', label: 'EN', name: 'a11y.english', htmlLang: 'en' },
+  { code: 'pt', label: 'PT', name: 'a11y.portuguese', htmlLang: 'pt-BR' },
+];
 
 function LanguageSwitcher() {
-  const { i18n } = useTranslation();
-
-  const changeLanguage = (language) => {
-    i18n.changeLanguage(language);
-  };
+  const { t, i18n } = useTranslation();
+  const current = i18n.resolvedLanguage;
 
   return (
-    <div>
-      <div className="flags">
-        <img src={usaFlag} alt="USA Flag" onClick={() => changeLanguage('en-us')} />
-        <img src={brazilFlag} alt="Brazil Flag" onClick={() => changeLanguage('pt-BR')} />
-      </div>
+    <div className="lang-switch" role="group" aria-label={t('langSwitch')}>
+      {LANGUAGES.map(({ code, label, name, htmlLang }) => (
+        <button
+          key={code}
+          type="button"
+          lang={htmlLang}
+          className={current === code ? 'is-active' : undefined}
+          aria-pressed={current === code}
+          aria-label={`${label} — ${t(name)}`}
+          onClick={() => i18n.changeLanguage(code)}
+        >
+          {label}
+        </button>
+      ))}
     </div>
   );
 }

@@ -1,20 +1,28 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
-import ENUS from './locales/en_us/en_us.json';
-import PTBR from './locales/pt_br/pt_br.json';
+import EN from './locales/en_us/en_us.json';
+import PT from './locales/pt_br/pt_br.json';
 
 const resources = {
-    'en-us': ENUS,
-    'pt-BR': PTBR
-}
+    en: EN,
+    pt: PT,
+};
 
 i18n
     .use(initReactI18next)
     .init({
         resources,
-        lng:navigator.language,
+        lng: 'pt',
+        fallbackLng: 'pt',
         interpolation: {
             escapeValue: false,
-        }
-    })
+        },
+    });
+
+const syncHtmlLang = (lng) => {
+    document.documentElement.lang = lng === 'pt' ? 'pt-BR' : 'en';
+};
+syncHtmlLang(i18n.language);
+i18n.on('languageChanged', syncHtmlLang);
+
 export default i18n;

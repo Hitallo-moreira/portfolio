@@ -2,21 +2,28 @@ import Header from './components/Header';
 import HeroSection from './components/HeroSection';
 import AboutSection from './components/AboutSection';
 import ProjectSection from './components/ProjectSection';
+import StackSection from './components/StackSection';
+import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
+import useScrollReveal from './useScrollReveal';
 import './styles/styles.scss';
 
-
 function App() {
+  useScrollReveal();
 
   return (
-    <div>
+    <div className="site">
       <Header />
-      <HeroSection />
-      <AboutSection />
-      <ProjectSection />
+      <main id="main" tabIndex={-1}>
+        <HeroSection />
+        <AboutSection />
+        <ProjectSection />
+        <StackSection />
+        <ContactSection />
+      </main>
       <Footer />
     </div>
-  )
+  );
 }
 
-export default App
+export default App;

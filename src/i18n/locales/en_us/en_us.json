@@ -1,24 +1,84 @@
 {
   "translation": {
-    "About": "About",
-    "Projects": "Projects",
-    "Contact": "Contact",
-    "Download CV": "Download CV",
-    "Turning lines of code into digital experiences.": "Turning lines of code into digital experiences.",
-    "Developing creative solutions that go beyond code. Turning ideas into memorable experiences.": "Developing creative solutions that go beyond code. Turning ideas into memorable experiences.",
-    "My goal is to bring life to digital projects by developing creative solutions that go beyond code. Turning ideas into memorable digital experiences.": "My goal is to bring life to digital projects by developing creative solutions that go beyond code. Turning ideas into memorable digital experiences.",
-    "Learn More": "Learn More",
-    "Front-end Developer": "Front-end Developer",
-    "With 4 years of experience in the market, I continue to explore new ways to create impactful digital experiences.": "With 4 years of experience in the market, I continue to explore new ways to create impactful digital experiences.",
-    "Focused on web development, with 4 years of experience in the market, I continue to explore new ways to create impactful digital experiences.": "Focused on web development, with 4 years of experience in the market, I continue to explore new ways to create impactful digital experiences.",
-    "I have knowledge in the following technologies:": "I have knowledge in the following technologies:",
-    "Projects": "Projects",
-    "A weather forecast application. Plan your day with confidence and be prepared for any weather condition!": "A weather forecast application. Plan your day with confidence and be prepared for any weather condition!",
-    "Rating Component": "Rating Component",
-    "A review component that allows users to share their opinions and rate their experiences.": "A review component that allows users to share their opinions and rate their experiences.",
-    "Organize your life with ease! A to-do list is the perfect solution for you to plan, prioritize and conquer all your tasks.": "Organize your life with ease! A to-do list is the perfect solution for you to plan, prioritize and conquer all your tasks.",
-    "Access": "Access",
-    "Get in touch:": "Get in touch:",
-    "Working with the following stacks": "Working with the following stacks:"
+    "nav": {
+      "about": "About",
+      "work": "Work",
+      "stack": "Stack",
+      "contact": "Contact",
+      "cta": "Let's talk"
+    },
+    "hero": {
+      "status": "Open to new opportunities",
+      "taglineBefore": "Full stack developer turning lines of code into ",
+      "taglineAccent": "digital experiences",
+      "taglineAfter": " people enjoy using.",
+      "intro": "4 years building for the web — from e-commerce on Magento and interfaces with React, Next.js and Vue to REST APIs with Node.js, Express and PostgreSQL. I care about clean code, accessible UI and the small details.",
+      "cta": "See my work"
+    },
+    "about": {
+      "label": "01 — ABOUT",
+      "title": "Code with intention, design with empathy.",
+      "text": "I'm a full stack developer with 4 years of market experience. I build everything from the interface to the API and the database, bringing digital projects to life with creative solutions that go beyond the code.",
+      "statYears": "years building for the web",
+      "statTech": "technologies in my stack",
+      "statLang": "bilingual"
+    },
+    "work": {
+      "label": "02 — SELECTED WORK",
+      "title": "Projects",
+      "allRepos": "All repositories on GitHub",
+      "demo": "Live demo",
+      "source": "Source code",
+      "screenshot": "{{name}} screenshot",
+      "weather": {
+        "kind": "FEATURED · WEB APP",
+        "desc": "A weather forecast app with city search and English/Portuguese support. Plan your day with confidence and be ready for any weather condition."
+      },
+      "rating": {
+        "kind": "UI COMPONENT",
+        "title": "Rating Component",
+        "desc": "An interactive review component that lets users rate their experience and share feedback."
+      },
+      "todo": {
+        "kind": "PRODUCTIVITY APP",
+        "title": "To-do List",
+        "desc": "Plan, prioritize and conquer your tasks — with filters for all, active and completed items."
+      }
+    },
+    "stack": {
+      "label": "03 — STACK",
+      "title": "Tools I work with, end to end",
+      "frontend": "FRONT-END",
+      "frameworks": "FRAMEWORKS & STATE",
+      "mobile": "MOBILE",
+      "backend": "BACK-END",
+      "database": "DATABASE",
+      "styling": "STYLING & UI",
+      "ecommerce": "E-COMMERCE",
+      "quality": "QUALITY & TOOLING",
+      "restApis": "REST APIs",
+      "auth": "Auth (JWT, bcrypt)"
+    },
+    "contact": {
+      "label": "04 — CONTACT",
+      "title": "Have a project in mind? Let's build it together.",
+      "email": "Email me"
+    },
+    "footer": {
+      "credits": "Coded by Hitallo",
+      "top": "Back to top"
+    },
+    "langSwitch": "Language",
+    "a11y": {
+      "skip": "Skip to content",
+      "mainNav": "Main navigation",
+      "home": "Hitallo Moreira — home",
+      "newTab": "(opens in a new tab)",
+      "english": "English",
+      "portuguese": "Portuguese",
+      "openMenu": "Open menu",
+      "closeMenu": "Close menu",
+      "mobileNav": "Mobile navigation"
+    }
   }
 }

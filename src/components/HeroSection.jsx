@@ -1,56 +1,40 @@
-import React, { useState, useEffect } from 'react';
-import linkedInLogo from '../assets/images/linkedin.svg';
-import GithubLogo from '../assets/images/github.svg';
-import illustration from '../assets/images/illustration.svg';
-import CustomButton from './Button';
 import { useTranslation } from 'react-i18next';
+import { GithubIcon, LinkedinIcon } from './Icons';
+import { Arrow, ExternalLink } from './Links';
+import { GITHUB_URL, LINKEDIN_URL } from '../links';
 
 function HeroSection() {
   const { t } = useTranslation();
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    function handleWindowResize() {
-      setIsMobile(window.innerWidth <= 768);
-    }
-
-    handleWindowResize();
-    window.addEventListener('resize', handleWindowResize);
-
-    return () => {
-      window.removeEventListener('resize', handleWindowResize);
-    };
-  }, []);
 
   return (
-    <div className="container hero-section">
-      <h1 className="name">Hitallo Moreira</h1>
-      <div className="name-border"></div>
-      <div className="row">
-        <div className="col">
-          <section className="social-network">
-            <a href="https://github.com/Hitallo-moreira" target="_blank" rel="noopener noreferrer">
-              <img src={GithubLogo} alt="Github Logo" />
-            </a>
-            <a href="https://www.linkedin.com/in/hitallo-moreira/" target="_blank" rel="noopener noreferrer">
-              <img src={linkedInLogo} alt="linkedIn Logo" />
-            </a>
-            <div className="illustration">
-              <img src={illustration} alt="illustration" />
-            </div>
-          </section>
-        </div>
-        <div className="col">
-          <section className='introduction'>
-            <h2 className='title'>{isMobile ? t('Turning lines of code into digital experiences.') : t('Turning lines of code into digital experiences.')}</h2>
-            <p className='goal'>{isMobile ? t('Developing creative solutions that go beyond code. Turning ideas into memorable experiences.') : t('My goal is to bring life to digital projects by developing creative solutions that go beyond code. Turning ideas into memorable digital experiences.')}</p>
-            <div className="learn-more-btn">
-              <CustomButton value={t("Learn More")} url="#about" />
-            </div>
-          </section>
+    <section id="top" className="wrap hero" aria-labelledby="hero-title">
+      <p className="status-pill intro" style={{ '--d': 0 }}>
+        <span className="status-pill__dot" aria-hidden="true"></span>
+        {t('hero.status')}
+      </p>
+      <h1 id="hero-title" className="hero__name intro" style={{ '--d': 1 }}>
+        Hitallo Moreira<span className="accent" aria-hidden="true">.</span>
+      </h1>
+      <div className="grid-2 hero__grid">
+        <p className="hero__tagline intro" style={{ '--d': 2 }}>
+          {t('hero.taglineBefore')}
+          <span className="accent">{t('hero.taglineAccent')}</span>
+          {t('hero.taglineAfter')}
+        </p>
+        <div className="intro" style={{ '--d': 3 }}>
+          <p className="hero__intro">{t('hero.intro')}</p>
+          <div className="btn-row">
+            <a href="#work" className="btn btn--light">{t('hero.cta')} <Arrow /></a>
+            <ExternalLink href={GITHUB_URL} className="btn btn--ghost" arrow={false}>
+              <GithubIcon />GitHub
+            </ExternalLink>
+            <ExternalLink href={LINKEDIN_URL} className="btn btn--ghost" arrow={false}>
+              <LinkedinIcon />LinkedIn
+            </ExternalLink>
+          </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
 

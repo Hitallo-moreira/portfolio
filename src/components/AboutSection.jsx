@@ -1,54 +1,36 @@
-import React, { useState, useEffect } from 'react';
-import MyCarousel from "./Carousel";
 import { useTranslation } from 'react-i18next';
+import { STACK_COUNT } from '../stack';
 
 function AboutSection() {
-    const { t } = useTranslation();
-    const [isMobile, setIsMobile] = useState(false);
+  const { t } = useTranslation();
 
-    useEffect(() => {
-        function handleWindowResize() {
-            setIsMobile(window.innerWidth <= 768);
-        }
+  const stats = [
+    { value: '4+', label: t('about.statYears') },
+    { value: `${STACK_COUNT}+`, label: t('about.statTech') },
+    { value: 'EN·PT', label: t('about.statLang') },
+  ];
 
-        handleWindowResize();
-        window.addEventListener('resize', handleWindowResize);
-
-        return () => {
-            window.removeEventListener('resize', handleWindowResize);
-        };
-    }, []);
-
-    return (
-        <div id="about">
-            <div className="container about-section">
-                <div className="about-align">
-                    <div className="title-line"></div>
-                    <p className="about-title">{t("About")}</p>
-                </div>
-                <div className='my-info'>
-                    <div className="info">
-                        <h2 className="title">{t("Front-end Developer")}</h2>
-                        <p className="about-me">
-                            {isMobile ? t('With 4 years of experience in the market, I continue to explore new ways to create impactful digital experiences.') : t('Focused on web development, with 4 years of experience in the market, I continue to explore new ways to create impactful digital experiences.')}
-                        </p>
-                    </div>   
-                    <div className="tech">
-                        <div className="stacks">
-                            <h2 className="title">Stacks</h2>
-                            <p className="my-stacks">
-                                {isMobile ? t('Working with the following stacks:') : t('I have knowledge in the following technologies:')}
-                            </p>
-                            <div className="carousel">
-                                <MyCarousel />
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+  return (
+    <section id="about" className="band" aria-labelledby="about-title">
+      <div className="wrap grid-2 about">
+        <div data-reveal>
+          <p className="eyebrow">{t('about.label')}</p>
+          <h2 id="about-title" className="section-title">{t('about.title')}</h2>
         </div>
-    )
+        <div className="about__body" data-reveal style={{ '--d': 1 }}>
+          <p>{t('about.text')}</p>
+          <dl className="stats">
+            {stats.map(({ value, label }, i) => (
+              <div key={value} className="stats__item" data-reveal style={{ '--d': i + 2 }}>
+                <dt className="stats__label">{label}</dt>
+                <dd className="stats__value">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </section>
+  );
 }
 
-export default AboutSection
-
+export default AboutSection;
