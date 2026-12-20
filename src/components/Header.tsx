@@ -7,25 +7,25 @@ const SECTIONS = ['about', 'work', 'stack', 'contact'];
 function Header() {
   const { t } = useTranslation();
   const [menuOpen, setMenuOpen] = useState(false);
-  const headerRef = useRef(null);
-  const toggleRef = useRef(null);
-  const firstLinkRef = useRef(null);
+  const headerRef = useRef<HTMLElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const firstLinkRef = useRef<HTMLAnchorElement>(null);
 
   // While the menu is open: Esc closes it (focus back on the toggle),
   // and a click outside the header closes it.
   useEffect(() => {
-    if (!menuOpen) return undefined;
+    if (!menuOpen) return;
 
     firstLinkRef.current?.focus();
 
-    const onKeyDown = (event) => {
+    const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setMenuOpen(false);
         toggleRef.current?.focus();
       }
     };
-    const onPointerDown = (event) => {
-      if (!headerRef.current?.contains(event.target)) setMenuOpen(false);
+    const onPointerDown = (event: PointerEvent) => {
+      if (!headerRef.current?.contains(event.target as Node)) setMenuOpen(false);
     };
 
     document.addEventListener('keydown', onKeyDown);

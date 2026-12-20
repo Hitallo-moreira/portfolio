@@ -1,4 +1,3 @@
-import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import weatherImg from '../assets/images/weatherio.png';
 import ratingImg from '../assets/images/rating.png';
@@ -6,7 +5,19 @@ import todoImg from '../assets/images/todo.png';
 import { Arrow, ExternalLink } from './Links';
 import { GITHUB_URL } from '../links';
 
-function ProjectImage({ src, alt, width, height }) {
+interface ProjectImageProps {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
+interface ProjectLinksProps {
+  demo: string;
+  title: string;
+}
+
+function ProjectImage({ src, alt, width, height }: ProjectImageProps) {
   return (
     <div className="project__media">
       <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
@@ -14,14 +25,7 @@ function ProjectImage({ src, alt, width, height }) {
   );
 }
 
-ProjectImage.propTypes = {
-  src: PropTypes.string.isRequired,
-  alt: PropTypes.string.isRequired,
-  width: PropTypes.number.isRequired,
-  height: PropTypes.number.isRequired,
-};
-
-function ProjectLinks({ demo, title }) {
+function ProjectLinks({ demo, title }: ProjectLinksProps) {
   const { t } = useTranslation();
   return (
     <div className="project__links">
@@ -34,11 +38,6 @@ function ProjectLinks({ demo, title }) {
     </div>
   );
 }
-
-ProjectLinks.propTypes = {
-  demo: PropTypes.string.isRequired,
-  title: PropTypes.string.isRequired,
-};
 
 function ProjectSection() {
   const { t } = useTranslation();

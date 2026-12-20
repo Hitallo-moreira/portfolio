@@ -1,4 +1,6 @@
-const common = {
+import type { SVGProps } from 'react';
+
+const common: SVGProps<SVGSVGElement> = {
   'aria-hidden': true,
   width: 18,
   height: 18,
