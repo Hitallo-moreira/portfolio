@@ -1,5 +1,13 @@
 // Items wrapped in { t: 'key' } are translated (stack.<key>); plain strings are tool names.
-export const STACK_GROUPS = [
+
+type StackItem = (string | { t: string });
+
+interface StackGroup {
+  key: string;
+  items: StackItem[];
+}
+
+export const STACK_GROUPS : StackGroup[] = [
   { key: 'frontend', items: ['HTML', 'CSS', 'JavaScript', 'TypeScript'] },
   { key: 'frameworks', items: ['React', 'Next.js', 'Vue', 'Redux Toolkit'] },
   { key: 'backend', items: ['Node.js', 'Express', { t: 'restApis' }, { t: 'auth' }, 'Java'] },

@@ -8,12 +8,12 @@ import { useEffect } from 'react';
 export default function useScrollReveal() {
   useEffect(() => {
     const root = document.documentElement;
-    const elements = document.querySelectorAll('[data-reveal]');
+    const elements = document.querySelectorAll<HTMLElement>('[data-reveal]');
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (reduceMotion || !('IntersectionObserver' in window)) {
       elements.forEach((el) => { el.dataset.visible = 'true'; });
-      return undefined;
+      return;
     }
 
     root.classList.add('reveal-ready');
@@ -21,7 +21,7 @@ export default function useScrollReveal() {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
+          if (entry.isIntersecting && entry.target instanceof HTMLElement) {
             entry.target.dataset.visible = 'true';
             observer.unobserve(entry.target);
           }
