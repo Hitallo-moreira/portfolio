@@ -19,7 +19,7 @@ i18n
         },
     });
 
-const syncHtmlLang = (lng) => {
+const syncHtmlLang = (lng: string) => {
     document.documentElement.lang = lng === 'pt' ? 'pt-BR' : 'en';
 };
 syncHtmlLang(i18n.language);
